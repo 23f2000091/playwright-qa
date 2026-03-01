@@ -1,6 +1,8 @@
 name: Playwright QA
 
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
 
 jobs:
   scrape:
@@ -19,7 +21,7 @@ jobs:
         run: |
           npm init -y
           npm install playwright
-          npx playwright install
+          npx playwright install --with-deps
 
       - name: Run Playwright scraper - 23f2000091@ds.study.iitm.ac.in
         run: node scrape.js
